@@ -47,7 +47,28 @@ void naive_rotate(int dim, pixel *src, pixel *dst)
 char rotate_descr[] = "rotate: Current working version";
 void rotate(int dim, pixel *src, pixel *dst) 
 {
-    naive_rotate(dim, src, dst);
+    int i, j, ii, jj;
+    int i_end, j_end;
+    int BLOCK_SIZE = 16;
+    
+
+    for (ii = 0; ii < dim; ii += BLOCK_SIZE) {
+        i_end = ii + BLOCK_SIZE;
+        if(i_end > dim)
+            i_end = dim;
+        
+        for (jj = 0; jj < dim; jj+= BLOCK_SIZE) {
+            j_end = jj + BLOCK_SIZE;
+            if(j_end > dim)
+                j_end = dim;
+
+            for(i = ii; i < i_end; i++) {
+                for(j = jj; j < j_end; j++) {
+                    dst[RIDX(dim-1-j, i, dim)] = src[RIDX(i, j, dim)];
+                }
+            }
+        }
+    }
 }
 
 /*********************************************************************
